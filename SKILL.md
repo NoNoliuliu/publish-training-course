@@ -1,11 +1,20 @@
 ---
 name: publish-training-course
-description: "Prepare a course from its original recording and courseware: deliver an edited MP4, verified PDF courseware, cover, and a course introduction ready for the training system. Optionally upload and publish to the configured training system only when the user explicitly requests it. Use for course video editing, publication-material preparation, or user-requested course publishing. 触发词：课程发布、发布课程、上架课程、课程剪辑、剪辑培训视频、课件转PDF、课程封面、课程简介、课程素材准备、上传到培训系统。"
+description: "Prepare a course from its original recording and courseware: deliver an edited MP4, verified PDF courseware, cover, and a course introduction ready for the training system. Optionally upload and publish to the configured training system only when the user explicitly requests it. Use for course video editing, publication-material preparation, or user-requested course publishing. 触发词：课程发布、发布课程、上架课程、课程剪辑、剪辑培训视频、课件转PDF、课程封面、课程简介、课程素材准备、上传到培训系统。另支持按需视频压缩/试压，以及除视频外的课程资料统一转为布局合理的PDF；仅在对应需求出现时启用补充规则，原默认流程不变。"
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # Publish Training Course
+
+## 按需补充能力与范围
+
+原有两阶段流程、默认保留完整视频、原件保留、单课命名和发布授权规则继续适用。以下是可单独执行的补充能力；未提出对应需求时不自动启用。
+
+- **视频压缩/试压**：用户要求减少视频体积、判断是否值得压缩或做压缩测试时，读取[视频压缩补充](references/video-compression.md)。先筛选并测试，按实测参数处理；只做建议、只做样片和整片压缩的授权分别按用户请求判断。仅压缩不触发下面的剪辑/裁边选项询问。
+- **资料统一转 PDF**：用户要求批量处理非视频资料，或将 Word、Excel、HTML、Markdown 等转为布局合理的 PDF 时，读取[资料转 PDF 补充](references/materials-to-pdf.md)。PPT 仍走原有图像式 PDF 路线；其他格式按内容选择可验证的排版与转换方法，已有合格 PDF 复用。
+- 补充任务按用户指定范围交付，不自动补做封面、简介、视频编辑或发布。仅做非视频资料转换时不要求读取/重编码视频。批量整理保留既有完整课程文件夹、编号和素材名，不强行套用单课成品命名，也不新建多余层级。
+- 原件默认保留。只有当前任务已有明确授权时才将原件归回来源目录，或在压缩验收通过且用户明确保留安排后替换原片；本次项目的授权不继承到未来任务。缺失信息只阻塞对应项目，同一对象与范围已给出的选择不重复询问。
 
 ## Two-stage workflow
 
