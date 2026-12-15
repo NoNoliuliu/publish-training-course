@@ -25,6 +25,8 @@
 5. 对齐时刻和区域，检查原片与压缩版的原尺寸画面及细字放大图，并播放检查滚动、切页、鼠标运动和声音。SSIM 等仅作辅助，高分不能证明文字绝对无损。
 6. 给出参数、测试范围、样片大小及保留比例、所检文字/数字可读性、完整解码和音频检查结果。样片比例不能当作整片体积承诺。用户认可的测试参数继续使用，不重复询问同一范围的许可。
 
+批量试压与整片转码均串行执行。软件编码默认限制为 4 个视频编码线程。对于超大视频且允许更大文件的任务，可在授权范围内对同一片段加测硬编。苹果设备可用 `-c:v h264_videotoolbox -allow_sw 0`，按源片逐档提高测试码率，检查静态细字和切页瞬间。文字模糊、出现块状失真或体积超出要求时放弃该参数，回到软件方案或保留原片。比较耗时、CPU 时间、体积与画质，未实测温度或功耗时不推算降温幅度。
+
 ## 3. 整片编码与可变帧率
 
 普通整片压缩示例，仅在源像素格式适合转为 `yuv420p` 且对应样片通过时采用。输出先写入与原片不同的临时文件；不使用 `-y` 静默覆盖。
@@ -32,7 +34,7 @@
 ```bash
 "$course_ffmpeg" -nostdin -hide_banner -n -i "$course_input" \
   -map 0:v:0 -map '0:a?' -map_metadata 0 \
-  -c:v libx264 -preset slow -crf "$course_crf" -pix_fmt yuv420p \
+  -c:v libx264 -threads:v 4 -preset slow -crf "$course_crf" -pix_fmt yuv420p \
   -fps_mode:v passthrough -c:a copy -movflags +faststart "$course_candidate"
 ```
 

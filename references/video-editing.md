@@ -15,7 +15,9 @@ Check the actual runtime before building a fallback:
 
 Unless the user explicitly requests an edit, keep the complete original video timeline and content. Do not trim, split, remove footage, crop borders, or apply filters. Write any derived output beside the source files in the original course folder, preserve the original recording, and avoid re-encoding when the source already meets the target compatibility requirements.
 
-## Default timeline trim
+## Timeline trim
+
+For timeline-only edits, first evaluate stream copy against every check below. Never shift a requested cut to fit a keyframe. Use the following four-thread re-encode when copy cannot be verified or filters are needed.
 
 For a user-supplied range, compute `duration = end - start` and keep the range authoritative. Put `-ss` before `-i`: FFmpeg seeks to a nearby keyframe and, during re-encoding, decodes and discards frames up to the requested boundary. This is substantially faster than decoding from the beginning while retaining accurate visible boundaries.
 
@@ -30,7 +32,7 @@ OUT='/absolute/path/distinct-output.mp4'
 "$FF" -nostdin -hide_banner -loglevel warning -n \
   -ss HH:MM:SS -i "$SRC" -t HH:MM:SS \
   -map 0:v:0 -map 0:a:0 \
-  -c:v libx264 -preset veryfast -crf 21 -pix_fmt yuv420p \
+  -c:v libx264 -threads:v 4 -preset veryfast -crf 21 -pix_fmt yuv420p \
   -c:a aac -b:a 128k -movflags +faststart \
   "$OUT"
 ```
@@ -41,7 +43,7 @@ Inspect the source before deciding whether frame-rate, sample-rate, or channel n
 
 When cropping, add the verified crop/filter chain to this re-encoding route. Do not crop when the user chose `不裁边框`.
 
-## Optional stream copy
+## Stream copy checks
 
 `-c copy` can finish in seconds and avoids generation loss, but non-keyframe cuts may rely on MP4 edit lists or pre-roll behavior. Different players and upload systems can expose extra duration, leading frames, or boundary differences. Use stream copy only after source-specific checks show that:
 

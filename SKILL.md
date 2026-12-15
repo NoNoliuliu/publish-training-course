@@ -2,10 +2,14 @@
 name: publish-training-course
 description: "Prepare a course from its original recording and courseware: deliver an edited MP4, verified PDF courseware, cover, and a course introduction ready for the training system. Optionally upload and publish to the configured training system only when the user explicitly requests it. Use for course video editing, publication-material preparation, or user-requested course publishing. 触发词：课程发布、发布课程、上架课程、课程剪辑、剪辑培训视频、课件转PDF、课程封面、课程简介、知识点时间导航、课程审阅留档、课程素材准备、上传到培训系统。另支持按需视频压缩/试压，以及除视频外的课程资料统一转为布局合理的PDF；仅在对应需求出现时启用补充规则，原默认流程不变。"
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # Publish Training Course
+
+## 视频处理默认设置
+
+批量视频逐个处理，避免多个转码或全片校验同时运行。已兼容的原片尽量复用。仅剪时间段时，优先按[剪辑规则](references/video-editing.md)核验流复制，不能保证精确边界或兼容性时再转码。软件编码默认用 `libx264 -threads:v 4`，保留各任务的画质设置。线程数只限制视频编码器。PPT、代码、表格等细字录屏优先使用软件编码。超大视频且体积要求宽松时，可按[试压规则](references/video-compression.md)评估硬件编码。
 
 ## 按需补充能力与范围
 
