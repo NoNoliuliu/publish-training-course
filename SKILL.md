@@ -1,8 +1,8 @@
 ---
 name: publish-training-course
-description: "Prepare a course from its original recording and courseware: deliver an edited MP4, verified PDF courseware, cover, and a course introduction ready for the training system. Optionally upload and publish to the configured training system only when the user explicitly requests it. Use for course video editing, publication-material preparation, or user-requested course publishing. 触发词：课程发布、发布课程、上架课程、课程剪辑、剪辑培训视频、课件转PDF、课程封面、课程简介、课程素材准备、上传到培训系统。另支持按需视频压缩/试压，以及除视频外的课程资料统一转为布局合理的PDF；仅在对应需求出现时启用补充规则，原默认流程不变。"
+description: "Prepare a course from its original recording and courseware: deliver an edited MP4, verified PDF courseware, cover, and a course introduction ready for the training system. Optionally upload and publish to the configured training system only when the user explicitly requests it. Use for course video editing, publication-material preparation, or user-requested course publishing. 触发词：课程发布、发布课程、上架课程、课程剪辑、剪辑培训视频、课件转PDF、课程封面、课程简介、知识点时间导航、课程审阅留档、课程素材准备、上传到培训系统。另支持按需视频压缩/试压，以及除视频外的课程资料统一转为布局合理的PDF；仅在对应需求出现时启用补充规则，原默认流程不变。"
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
 ---
 
 # Publish Training Course
@@ -56,8 +56,26 @@ Only when an edit is requested, confirm these two choices unless already stated.
 3. Inspect video metadata, codecs, audio, and representative frames at the beginning, middle, and end.
 4. Produce `【视频】<课程名称>.mp4` as upload-compatible H.264/AAC. Without a requested edit, avoid unnecessary re-encoding: use a full-duration copy, or transcode without changing content when the source is incompatible. For requested edits follow [video editing](references/video-editing.md). Verify duration, dimensions, codecs, audio, start/middle/end frames, and a full decode.
 5. Cover: prefer an approved cover or a suitable 16:9 export of the first slide; otherwise use the image-generation skill. Check title text, safe margins, contrast, and thumbnail legibility.
-6. Write a concise one-paragraph introduction grounded in the full courseware and available recording evidence. It is the text for the system's `课程简介` / `简介` field: no paths, trim ranges, codecs, upload instructions, or unsupported claims. Save it to `<课程名称>-课程简介.txt` and show it in the reply; drafting it needs no approval.
-7. Deliver links to the MP4, PDF, cover, and introduction with a brief verification result. Stage 1 is complete when all four are delivered and validated.
+6. Use the complete course outline to generate a single-line learner introduction and a separate full local index as described below. Drafting and local indexing need no user review. Course upload and publication approvals are unchanged.
+7. Deliver links to the MP4, PDF, cover, and introduction with a brief verification result. For a single course, show the paste-ready introduction. For batches, report counts, location and exceptions once. Keep internal records local. A missing index must be disclosed but does not block delivery of the four prepared materials.
+
+### 学员简介与内部留档
+
+- 学员版默认采用**单行重点版**。用一段约 60～100 字的概述说明学完能解决什么问题，再接全角空格和“按时间回看”。示例 `……。　按时间回看【00:00】课程导览　【07:48】案例演示　【21:05】常见问题`。只用 `【】` 标时间，紧跟约 6～12 字的短标题，条目间隔一个全角空格。去掉换行、章节大标题、页码和管理信息，不依赖 HTML 或富文本。每小时约 10～15 个代表性时间点，优先保留关键方法与案例，按实际内容取舍。用户指定完整版时列出全部可靠时间点。
+- 按成片计时。优先复用同一版本已核实的章节、字幕、审阅记录或提纲。原片时间按实际剪辑换算后核对。没有现成记录时，结合课件与成片换页、场景变化抽查关键位置。禁止均分时长或编造时间。没有可靠时间的知识点仍可留档，开始时间留空。全部无时间时仅给概述及可核实的主题，不显示时间导航。
+- 只整理一次完整知识点提纲，再用 [本地脚本](scripts/course_index.py) 同时生成精简简介和完整 CSV。每门课在临时目录写 `<课程名称>-课程提纲.txt`，首段为概述，后面按主题分组。每行一个知识点，星号选入重点版，可用半角 `|` 为长标题提供学员短标题。长课支持 `HH:MM:SS`，未知时间用 `- `。
+
+  ```text
+  本课程介绍如何整理数据并核对汇总结果。
+  【数据整理】
+  *00:00  课程导览
+  02:30  识别空值
+  *07:48  案例演示如何核对两张表的汇总差异 | 对账案例
+  - 课件补充练习
+  ```
+
+  从 Skill 目录执行 `python3 scripts/course_index.py "<提纲路径>" --out-dir "<原课程目录>" --duration <成片秒数>`。时长未知可省略 `--duration`。仅用户要完整导航时加 `--full`。核对计数、时间递增与边界、简介无换行、CSV 保留所有知识点，内部检查自行完成。重复运行复用相同输出，变更时保留旧版并指明本次使用的文件。仅编辑既有单行简介时复用完整留档，禁止用精选项覆盖更全的记录。
+- `<课程名称>-审阅留档.csv` 为本地管理档，一行一个知识点，统一列为课程名称、课程时长、主题、开始时间、知识点。批量处理按课分别留档，按需合并。禁止将 CSV、提纲或质检信息上传为学员资料。留档不再读取视频、课件或调用模型。默认不逐帧对页、不整课转写、不做问答整理、静音清单或多页审阅表。按上文保留必要的成片和课件验收。详细审阅按需执行，单独压缩、转换资料、制作封面不触发整套流程。
 
 ## Stage 1 failure handling
 

@@ -1,4 +1,4 @@
 interface:
   display_name: "发布自有培训课程"
-  short_description: "按原目录准备课程材料，默认保留原片与完整时间轴；按需压缩视频、统一资料为合理布局PDF或代发布"
-  default_prompt: "Use $publish-training-course for the course-material work I request, preserving originals and the full timeline by default; activate video compression or non-video PDF normalization only when requested, and upload or publish only with explicit authorization."
+  short_description: "准备视频、课件、封面和单行时间导航简介，完整知识点本地留档，按需压缩、转换或发布"
+  default_prompt: "用 $publish-training-course 按要求处理课程，保留原件，默认保留完整画面和时间轴。整课处理时生成单行重点简介和完整本地留档，压缩、转换、上传或发布仅按明确要求执行。"

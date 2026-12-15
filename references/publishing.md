@@ -30,7 +30,7 @@ Read this only when the user explicitly asks the assistant to upload or publish.
 2. Select the exact `所属学院` and `课程分类` and read both back. If the user already specified both, do not pause for another handoff or infer a different path.
 3. Upload the cover via the visible `课程图片` plus control and the file chooser; confirm a preview appears. If the chooser times out, retarget the actual control from a fresh view instead of re-clicking a stale locator.
 4. Set `课程标签` only when supported by the materials or the user.
-5. Fill `课程简介` / `简介` with the approved text from `<课程名称>-课程简介.txt`.
+5. Fill `课程简介` / `简介` with the exact approved single-line learner text. Use the delivered `<课程名称>-课程简介.txt` or its explicitly approved versioned copy. Confirm the overview, time labels and their order survived saving. If a field limit prevents saving, preserve the original and obtain approval for a shortened text. Never upload the outline or internal CSV.
 
 ## Content rows: upload local files
 
